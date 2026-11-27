@@ -380,17 +380,36 @@ nome_fantasia ASC
 LIMIT 4;
 
 SELECT 
-    u.nome AS usuario,
-    i.nome AS ingrediente,
-    dv.quantidade,
-    dv.unidade_medida
+u.nome AS usuario,
+i.nome AS ingrediente,
+dv.quantidade,
+dv.unidade_medida
+
 FROM despensa_virtual dv
 
 INNER JOIN usuario u 
-    ON dv.fk_usuario = u.id_usuario
+ON dv.fk_usuario = u.id_usuario
 INNER JOIN ingrediente i 
-    ON dv.fk_ingrediente = i.id_ingrediente
+ON dv.fk_ingrediente = i.id_ingrediente
 
 WHERE u.nome = 'Beatriz Lima'
+
 ORDER BY dv.quantidade DESC;
+
+SELECT 
+mp.nome_fantasia,
+cd.codigo_cupom,
+cd.percentual_desconto
+
+FROM 
+cupom_desconto cd
+INNER JOIN 
+mercado_parceiro mp ON cd.fk_mercado_parceiro = mp.id_mercado_parceiro
+
+WHERE 
+cd.ativo = TRUE
+AND cd.percentual_desconto > 0
+
+ORDER BY 
+cd.percentual_desconto DESC;
 
